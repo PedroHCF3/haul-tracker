@@ -1,0 +1,1 @@
+Trigger staging build after pinning @capacitor/android to 7.6.10.
