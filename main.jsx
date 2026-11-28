@@ -212,7 +212,6 @@ function App(){
  const colors=useMemo(()=>[...new Set(categoryScopedProducts.map(p=>(p.color||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),[categoryScopedProducts]);
  const modelTeams=useMemo(()=>[...new Set(categoryScopedProducts.map(p=>(p.model_team||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),[categoryScopedProducts]);
  useEffect(()=>{
-  if(tagFilter==='Todas')return;
   if(categoryFilter!=='Todas'&&!scopedCategories.includes(categoryFilter))setCategoryFilter('Todas');
   if(brandFilter!=='Todas'&&!brands.includes(brandFilter))setBrandFilter('Todas');
   if(sizeFilter!=='Todos'&&!sizes.includes(sizeFilter))setSizeFilter('Todos');
