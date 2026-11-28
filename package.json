@@ -10,7 +10,7 @@
     "android:sync": "cap sync android"
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.3",
+    "@capacitor/android": "7.6.10",
     "@capacitor/core": "^7.4.3",
     "@supabase/supabase-js": "^2.49.1",
     "lucide-react": "^0.468.0",
