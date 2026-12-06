@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   const raw = typeof req.query?.url === 'string' ? req.query.url : '';
   let input;
   try { input = new URL(raw); } catch { return res.status(400).json({ error: 'URL inválida.' }); }
-  const allowed = host => host === 'cssb.uy' || host.endsWith('.cssb.uy') || host === 'cssbuy.com' || host.endsWith('.cssbuy.com') || host === '1688.com' || host.endsWith('.1688.com') || host === 'weidian.com' || host.endsWith('.weidian.com');
+  const allowed = host => host === 'cssb.uy' || host.endsWith('.cssb.uy') || host === 'cssbuy.com' || host.endsWith('.cssbuy.com') || host === '1688.com' || host.endsWith('.1688.com') || host === 'weidian.com' || host.endsWith('.weidian.com') || host === 'taobao.com' || host.endsWith('.taobao.com') || host === 'tmall.com' || host.endsWith('.tmall.com');
   if (!allowed(input.hostname.toLowerCase())) return res.status(400).json({ error: 'Domínio não suportado.' });
 
   try {
@@ -36,6 +36,7 @@ function parseOriginal(url) {
   const host = url.hostname.toLowerCase();
   if (host === '1688.com' || host.endsWith('.1688.com')) { const direct = url.pathname.match(/\/offer\/(\d{8,})/i); if (direct) return { url: 'https://detail.1688.com/offer/' + direct[1] + '.html', platform: '1688' }; }
   if (host === 'weidian.com' || host.endsWith('.weidian.com')) { const direct = url.searchParams.get('itemID'); if (direct && /^\d{5,}$/.test(direct)) return { url: 'https://weidian.com/item.html?itemID=' + direct, platform: 'Weidian' }; }
+  if (host === 'taobao.com' || host.endsWith('.taobao.com') || host === 'tmall.com' || host.endsWith('.tmall.com')) { const direct = url.searchParams.get('id') || url.searchParams.get('itemID'); if (direct && /^\d{6,20}$/.test(direct)) return { url: 'https://item.taobao.com/item.htm?id=' + direct, platform: 'Taobao' }; }
   const mobile = url.pathname.match(/item-micro-(\d+)\.html/i);
   if (mobile) return { url: 'https://weidian.com/item.html?itemID=' + mobile[1], platform: 'Weidian' };
   const embedded = url.href.match(/item-1688-(\d+)\.html/i);
@@ -44,5 +45,6 @@ function parseOriginal(url) {
   const id = url.searchParams.get('id') || url.searchParams.get('itemID') || '';
   if (type.includes('1688') && /^\d{8,}$/.test(id)) return { url: 'https://detail.1688.com/offer/' + id + '.html', platform: '1688' };
   if ((type.includes('micro') || type.includes('weidian')) && /^\d{5,}$/.test(id)) return { url: 'https://weidian.com/item.html?itemID=' + id, platform: 'Weidian' };
+  if (type === 'taobao' && /^\d{6,20}$/.test(id)) return { url: 'https://item.taobao.com/item.htm?id=' + id, platform: 'Taobao' };
   return null;
 }
